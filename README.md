@@ -1,20 +1,18 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=IPsec%20IKEv2%20VPN%20%2B%20AAA&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Secure%20Site-to-Site%20WAN%20with%20RADIUS%20Authentication%2C%20Authorization%20%26%20Accounting&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="IPsec IKEv2 VPN and AAA banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6EE7B7,50:0F4C81,100:1E3A8A&height=230&section=header&text=IPsec%20IKEv2%20VPN%20%2B%20AAA&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Secure%20Site-to-Site%20WAN%20with%20RADIUS%20Authentication%2C%20Authorization%20and%20Accounting&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="IPsec IKEv2 VPN and AAA banner"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3500&pause=900&color=38BDF8&center=true&vCenter=true&width=780&lines=Route-based+IKEv2%2FIPsec+tunnel+across+a+simulated+internet;FreeRADIUS+AAA%3A+login%2C+privilege+levels+and+accounting;Tested+with+server+failure%2C+tunnel+failure+and+recovery" alt="Typing animation"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3500&pause=900&color=6EE7B7&center=true&vCenter=true&width=780&lines=Route-based+IKEv2%2FIPsec+tunnel+across+a+simulated+internet;FreeRADIUS+AAA%3A+login%2C+privilege+levels+and+accounting;Tested+with+server+failure%2C+tunnel+failure+and+recovery" alt="Typing animation"/>
 
 <br/>
 
-![Cisco CML](https://img.shields.io/badge/Cisco-CML-049fd9?style=for-the-badge&logo=cisco&logoColor=white)
-![IOSv](https://img.shields.io/badge/Cisco-IOSv-1ba0d7?style=for-the-badge&logo=cisco&logoColor=white)
-![IKEv2](https://img.shields.io/badge/IKEv2-IPsec%20VTI-1f6feb?style=for-the-badge)
-![AAA](https://img.shields.io/badge/AAA-RADIUS-8957e5?style=for-the-badge)
-![FreeRADIUS](https://img.shields.io/badge/FreeRADIUS-3.x-2ea44f?style=for-the-badge)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
-
-[Overview](#-overview) · [Topology](#-topology) · [Design](#-design-summary) · [Evidence](#-evidence-walkthrough) · [Results](#-test-results) · [Troubleshooting](#-troubleshooting-log) · [Limitations](#-known-limitations--next-steps)
+![Cisco CML](https://img.shields.io/badge/Cisco-CML-34D399?style=for-the-badge&logo=cisco&logoColor=white)
+![IOSv](https://img.shields.io/badge/Cisco-IOSv-10B981?style=for-the-badge&logo=cisco&logoColor=white)
+![IKEv2](https://img.shields.io/badge/IKEv2-IPsec%20VTI-1D4ED8?style=for-the-badge)
+![AAA](https://img.shields.io/badge/AAA-RADIUS-1E40AF?style=for-the-badge)
+![FreeRADIUS](https://img.shields.io/badge/FreeRADIUS-3.x-059669?style=for-the-badge)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-1E3A8A?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Completed-0F4C81?style=for-the-badge)
 
 </div>
 
@@ -37,25 +35,14 @@ The ISP router knows nothing about the private LANs. Every packet between the tw
 
 ---
 
-## 🗺️ Topology
+## 01 · 🧭 Network design
 
-```mermaid
-flowchart LR
-  subgraph HQ["HQ site · 10.10.10.0/24"]
-    SW["HQ-LAN-Switch"] --- AAA[("AAA-Server<br/>FreeRADIUS<br/>10.10.10.10")]
-  end
-  subgraph BR["Branch site · 10.20.20.0/24"]
-    PC["Branch-PC<br/>10.20.20.10"]
-  end
-  HQR["HQ-Router<br/>203.0.113.1"] --- SW
-  BRR["Branch-Router<br/>198.51.100.1"] --- PC
-  HQR --- ISP(("ISP-Router<br/>simulated internet"))
-  ISP --- BRR
-  HQR -. "IKEv2/IPsec Tunnel0 · 172.16.0.0/30" .- BRR
-```
+![bar](https://img.shields.io/badge/01-NETWORK%20DESIGN-1E3A8A?style=for-the-badge&labelColor=10B981)
 
-![Topology](images/01-topology.png)
-*Figure 1 – Full lab topology in Cisco CML, all nodes running.*
+<p align="center">
+  <img src="images/01-topology.png" alt="Topology" width="95%">
+</p>
+<p align="center"><em>Figure 01 · Full lab topology in Cisco CML, all nodes running.</em></p>
 
 ### Addressing
 
@@ -79,7 +66,9 @@ flowchart LR
 
 ---
 
-## 🔐 Design summary
+## 02 · 🔐 Design summary
+
+![bar](https://img.shields.io/badge/02-DESIGN%20CHOICES%20AND%20KEY%20CONFIG-1E3A8A?style=for-the-badge&labelColor=10B981)
 
 | Area | Choice |
 |---|---|
@@ -174,88 +163,150 @@ netops    Cleartext-Password := "<password>"
 
 ---
 
-## 🧪 Evidence walkthrough
+## 03 · 🧱 Underlay: the ISP knows no private networks
 
-### Phase 1 · Underlay: the ISP knows no private networks
+![bar](https://img.shields.io/badge/03-UNDERLAY-1E3A8A?style=for-the-badge&labelColor=10B981)
 
-![ISP route table](images/02-isp-route-table.png)
-*Figure 2 – ISP-Router holds only its two connected /30 links. There is no route to 10.10.10.0/24 or 10.20.20.0/24, so the sites can only talk through the VPN.*
-
-### Phase 2 · IKEv2/IPsec tunnel
-
-![IKEv2 SA on HQ](images/03-ikev2-sa-hq.png)
-*Figure 3 – HQ-Router: IKEv2 SA is `READY` (AES-CBC-256, SHA-256, DH group 14, PSK).*
-
-![IKEv2 SA on Branch](images/04-ikev2-sa-branch.png)
-*Figure 4 – Branch-Router: the same SA seen from the other side (local and remote addresses swapped).*
-
-![IPsec counters](images/05-ipsec-counters.png)
-*Figure 5 – Packets are being encrypted and decrypted by the tunnel peer `198.51.100.1` (more than 23,000 in each direction).*
-
-![ISP ACL counters](images/06-isp-acl-counters.png)
-*Figure 6 – A counting ACL on the ISP-Router. Only ESP matches. The ICMP, SSH (TCP 22) and RADIUS (UDP 1812) counters stay at zero while ping, SSH logins and RADIUS traffic are running, which proves they all travel inside the tunnel.*
-
-### Phase 3 · AAA with FreeRADIUS
-
-![radtest](images/07-radius-service-radtest.png)
-*Figure 7 – The server is active. A valid user gets `Access-Accept` with `shell:priv-lvl=15`. A wrong password gets `Access-Reject`.*
-
-![AAA configuration](images/08-aaa-config-hq.png)
-*Figure 8 – HQ-Router AAA configuration: method lists for authentication, authorization and accounting, the RADIUS source interface, and dead-server timers.*
-
-![test aaa](images/09-test-aaa-hq.png)
-*Figure 9 – `test aaa` from the router: correct password is authenticated (privilege 15 returned), wrong password is rejected.*
-
-![netadmin level 15](images/10-netadmin-level15.png)
-*Figure 10 – SSH from Branch-PC through the tunnel as `netadmin`. The router places the user at privilege level 15.*
-
-![netops level 1](images/11-netops-level1.png)
-*Figure 11 – SSH as `netops`. The server returns level 1, so the user stays in user EXEC mode and configuration commands are not available.*
-
-![RADIUS log](images/12-radius-log.png)
-*Figure 12 – Server log: successful logins from both `HQ-Router` and `Branch-Router` (the Branch request crosses the VPN), plus rejected attempts.*
-
-![Accounting records](images/13-accounting-records.png)
-*Figure 13 – Accounting records on the server: a Start and a Stop record for each login session with user name.*
-
-### Phase 4 · Failure and recovery tests
-
-**Test A: the RADIUS server stops**
-
-![Server stopped](images/14-server-stopped.png)
-*Figure 14 – FreeRADIUS is stopped (`inactive`).*
-
-![Fallback login](images/15-admin-login-fallback.png)
-*Figure 15 – The local `admin` user still logs in to HQ-Router over SSH.*
-
-![AAA debug](images/16-aaa-debug-fallback.png)
-*Figure 16 – Debug output: the router declares the server dead, finds no active RADIUS servers, uses the local method, and authorization succeeds at level 15.*
-
-**Test B: The tunnel goes down**
-
-![Tunnel shutdown](images/17-tunnel-shutdown.png)
-*Figure 17 – `Tunnel0` is shut down: ISAKMP goes off and the line protocol drops.*
-
-![Ping fails](images/18-ping-fails-tunnel-down.png)
-*Figure 18 – With the tunnel down, Branch-PC cannot reach the HQ LAN (100% packet loss). The ISP has no route to it.*
-
-![Local login with tunnel down](images/19-admin-login-tunnel-down.png)
-*Figure 19 – The Branch-Router is still manageable: the RADIUS server is unreachable, so it falls back to the local `admin` user.*
-
-**Recovery**
-
-![Tunnel restored](images/20-tunnel-restored-ikev2.png)
-*Figure 20 – `no shutdown`: ISAKMP comes back and a new IKEv2 SA (tunnel-id 2) reaches `READY` by itself.*
-
-![Ping restored](images/21-ping-restored.png)
-*Figure 21 – Branch-PC reaches the AAA-Server again through the tunnel (0% loss).*
-
-![AAA server statistics](images/22-aaa-server-stats.png)
-*Figure 22 – RADIUS server statistics on HQ-Router: the server is `UP` again, and the dead-server count and request timeouts show that the router noticed the outages.*
+<p align="center">
+  <img src="images/02-isp-route-table.png" alt="ISP route table" width="95%">
+</p>
+<p align="center"><em>Figure 02 · ISP-Router holds only its two connected /30 links. There is no route to 10.10.10.0/24 or 10.20.20.0/24, so the sites can only talk through the VPN.</em></p>
 
 ---
 
-## ✅ Test results
+## 04 · 🔒 IKEv2 and IPsec tunnel
+
+![bar](https://img.shields.io/badge/04-IKEV2%20AND%20IPSEC%20TUNNEL-1E3A8A?style=for-the-badge&labelColor=10B981)
+
+<p align="center">
+  <img src="images/03-ikev2-sa-hq.png" alt="IKEv2 SA on HQ" width="95%">
+</p>
+<p align="center"><em>Figure 03 · HQ-Router: IKEv2 SA is <code>READY</code> (AES-CBC-256, SHA-256, DH group 14, PSK).</em></p>
+
+<p align="center">
+  <img src="images/04-ikev2-sa-branch.png" alt="IKEv2 SA on Branch" width="95%">
+</p>
+<p align="center"><em>Figure 04 · Branch-Router: the same SA seen from the other side (local and remote addresses swapped).</em></p>
+
+<p align="center">
+  <img src="images/05-ipsec-counters.png" alt="IPsec counters" width="95%">
+</p>
+<p align="center"><em>Figure 05 · Packets are being encrypted and decrypted by the tunnel peer <code>198.51.100.1</code> (more than 23,000 in each direction).</em></p>
+
+<p align="center">
+  <img src="images/06-isp-acl-counters.png" alt="ISP ACL counters" width="95%">
+</p>
+<p align="center"><em>Figure 06 · A counting ACL on the ISP-Router. Only ESP matches. The ICMP, SSH (TCP 22) and RADIUS (UDP 1812) counters stay at zero while ping, SSH logins and RADIUS traffic are running, which proves they all travel inside the tunnel.</em></p>
+
+---
+
+## 05 · 🛡️ AAA with FreeRADIUS
+
+![bar](https://img.shields.io/badge/05-AAA%20WITH%20FREERADIUS-1E3A8A?style=for-the-badge&labelColor=10B981)
+
+### Server and router configuration
+
+<p align="center">
+  <img src="images/07-radius-service-radtest.png" alt="radtest" width="95%">
+</p>
+<p align="center"><em>Figure 07 · The server is active. A valid user gets <code>Access-Accept</code> with <code>shell:priv-lvl=15</code>. A wrong password gets <code>Access-Reject</code>.</em></p>
+
+<p align="center">
+  <img src="images/08-aaa-config-hq.png" alt="AAA configuration" width="95%">
+</p>
+<p align="center"><em>Figure 08 · HQ-Router AAA configuration: method lists for authentication, authorization and accounting, the RADIUS source interface, and dead-server timers.</em></p>
+
+<p align="center">
+  <img src="images/09-test-aaa-hq.png" alt="test aaa" width="95%">
+</p>
+<p align="center"><em>Figure 09 · <code>test aaa</code> from the router: correct password is authenticated (privilege 15 returned), wrong password is rejected.</em></p>
+
+### Privilege levels
+
+<p align="center">
+  <img src="images/10-netadmin-level15.png" alt="netadmin level 15" width="95%">
+</p>
+<p align="center"><em>Figure 10 · SSH from Branch-PC through the tunnel as <code>netadmin</code>. The router places the user at privilege level 15.</em></p>
+
+<p align="center">
+  <img src="images/11-netops-level1.png" alt="netops level 1" width="95%">
+</p>
+<p align="center"><em>Figure 11 · SSH as <code>netops</code>. The server returns level 1, so the user stays in user EXEC mode and configuration commands are not available.</em></p>
+
+### Logging and accounting
+
+<p align="center">
+  <img src="images/12-radius-log.png" alt="RADIUS log" width="95%">
+</p>
+<p align="center"><em>Figure 12 · Server log: successful logins from both <code>HQ-Router</code> and <code>Branch-Router</code> (the Branch request crosses the VPN), plus rejected attempts.</em></p>
+
+<p align="center">
+  <img src="images/13-accounting-records.png" alt="Accounting records" width="95%">
+</p>
+<p align="center"><em>Figure 13 · Accounting records on the server: a Start and a Stop record for each login session with user name.</em></p>
+
+---
+
+## 06 · 💥 Failure and recovery tests
+
+![bar](https://img.shields.io/badge/06-FAILURE%20AND%20RECOVERY%20TESTS-1E3A8A?style=for-the-badge&labelColor=10B981)
+
+### Test A · The RADIUS server stops
+
+<p align="center">
+  <img src="images/14-server-stopped.png" alt="Server stopped" width="95%">
+</p>
+<p align="center"><em>Figure 14 · FreeRADIUS is stopped (<code>inactive</code>).</em></p>
+
+<p align="center">
+  <img src="images/15-admin-login-fallback.png" alt="Fallback login" width="95%">
+</p>
+<p align="center"><em>Figure 15 · The local <code>admin</code> user still logs in to HQ-Router over SSH.</em></p>
+
+<p align="center">
+  <img src="images/16-aaa-debug-fallback.png" alt="AAA debug" width="95%">
+</p>
+<p align="center"><em>Figure 16 · Debug output: the router declares the server dead, finds no active RADIUS servers, uses the local method, and authorization succeeds at level 15.</em></p>
+
+### Test B · The tunnel goes down
+
+<p align="center">
+  <img src="images/17-tunnel-shutdown.png" alt="Tunnel shutdown" width="95%">
+</p>
+<p align="center"><em>Figure 17 · <code>Tunnel0</code> is shut down: ISAKMP goes off and the line protocol drops.</em></p>
+
+<p align="center">
+  <img src="images/18-ping-fails-tunnel-down.png" alt="Ping fails" width="95%">
+</p>
+<p align="center"><em>Figure 18 · With the tunnel down, Branch-PC cannot reach the HQ LAN (100% packet loss). The ISP has no route to it.</em></p>
+
+<p align="center">
+  <img src="images/19-admin-login-tunnel-down.png" alt="Local login with tunnel down" width="95%">
+</p>
+<p align="center"><em>Figure 19 · The Branch-Router is still manageable: the RADIUS server is unreachable, so it falls back to the local <code>admin</code> user.</em></p>
+
+### Recovery
+
+<p align="center">
+  <img src="images/20-tunnel-restored-ikev2.png" alt="Tunnel restored" width="95%">
+</p>
+<p align="center"><em>Figure 20 · <code>no shutdown</code>: ISAKMP comes back and a new IKEv2 SA (tunnel-id 2) reaches <code>READY</code> by itself.</em></p>
+
+<p align="center">
+  <img src="images/21-ping-restored.png" alt="Ping restored" width="95%">
+</p>
+<p align="center"><em>Figure 21 · Branch-PC reaches the AAA-Server again through the tunnel (0% loss).</em></p>
+
+<p align="center">
+  <img src="images/22-aaa-server-stats.png" alt="AAA server statistics" width="95%">
+</p>
+<p align="center"><em>Figure 22 · RADIUS server statistics on HQ-Router: the server is <code>UP</code> again, and the dead-server count and request timeouts show that the router noticed the outages.</em></p>
+
+---
+
+## 07 · ✅ Test results
+
+![bar](https://img.shields.io/badge/07-TEST%20RESULTS-1E3A8A?style=for-the-badge&labelColor=10B981)
 
 | # | Test | Expected | Result | Evidence |
 |---|---|---|---|---|
@@ -272,7 +323,9 @@ netops    Cleartext-Password := "<password>"
 
 ---
 
-## 🛠️ Troubleshooting log
+## 08 · 🧰 Troubleshooting log
+
+![bar](https://img.shields.io/badge/08-TROUBLESHOOTING%20LOG-1E3A8A?style=for-the-badge&labelColor=10B981)
 
 | Problem | Cause | Fix |
 |---|---|---|
@@ -286,7 +339,9 @@ netops    Cleartext-Password := "<password>"
 
 ---
 
-## ⚠️ Known limitations & next steps
+## 09 · ⚠️ Known limitations and next steps
+
+![bar](https://img.shields.io/badge/09-LIMITS%20AND%20NEXT%20STEPS-1E3A8A?style=for-the-badge&labelColor=10B981)
 
 - **BlastRADIUS warnings:** the FreeRADIUS log warns that IOSv does not send a `Message-Authenticator`. This is acceptable in an isolated lab, but production devices should run software that supports it.
 - **Enable secret is local:** anyone who knows it can raise a level-1 session to level 15. A production design would use `aaa authentication enable` with the AAA server.
@@ -298,13 +353,17 @@ netops    Cleartext-Password := "<password>"
 
 ---
 
-## 🎯 Skills demonstrated
+## 10 · 🎯 Skills demonstrated
+
+![bar](https://img.shields.io/badge/10-SKILLS%20DEMONSTRATED-1E3A8A?style=for-the-badge&labelColor=10B981)
 
 `IPsec` · `IKEv2` · `Route-based VPN (VTI)` · `AAA` · `RADIUS` · `FreeRADIUS` · `Privilege levels` · `Cisco IOS` · `SSH hardening` · `Failover testing` · `Troubleshooting` · `Linux administration` · `Cisco CML`
 
 ---
 
-## 📂 Repository structure
+## 11 · 📂 Repository structure
+
+![bar](https://img.shields.io/badge/11-REPOSITORY%20STRUCTURE-1E3A8A?style=for-the-badge&labelColor=10B981)
 
 ```text
 .
@@ -318,10 +377,10 @@ netops    Cleartext-Password := "<password>"
 
 The configurations live inside the CML lab and are summarised above with secrets removed, so this repository holds the documentation and evidence only.
 
+---
+
 <div align="center">
 
-<sub>Built and documented by Mlungisi · November 2026</sub>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" alt="footer banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1E3A8A,50:0F4C81,100:6EE7B7&height=180&section=footer&text=Built%20and%20tested%20by%20Mlungisi&fontSize=28&fontColor=ffffff&fontAlignY=58&desc=Network%20Engineer%20%7C%20Johannesburg%2C%20South%20Africa%20%7C%20IPsec%20IKEv2%20VPN%20and%20AAA%20Lab&descSize=14&descAlignY=78" width="100%" alt="footer banner"/>
 
 </div>
