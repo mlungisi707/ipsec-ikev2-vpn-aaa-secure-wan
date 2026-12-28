@@ -2,17 +2,15 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6EE7B7,50:0F4C81,100:1E3A8A&height=230&section=header&text=IPsec%20IKEv2%20VPN%20%2B%20AAA&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Secure%20Site-to-Site%20WAN%20with%20RADIUS%20Authentication%2C%20Authorization%20and%20Accounting&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="IPsec IKEv2 VPN and AAA banner"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3500&pause=900&color=6EE7B7&center=true&vCenter=true&width=780&lines=Route-based+IKEv2%2FIPsec+tunnel+across+a+simulated+internet;FreeRADIUS+AAA%3A+login%2C+privilege+levels+and+accounting;Tested+with+server+failure%2C+tunnel+failure+and+recovery" alt="Typing animation"/>
-
 <br/>
 
-![Cisco CML](https://img.shields.io/badge/Cisco-CML-34D399?style=for-the-badge&logo=cisco&logoColor=white)
-![IOSv](https://img.shields.io/badge/Cisco-IOSv-10B981?style=for-the-badge&logo=cisco&logoColor=white)
-![IKEv2](https://img.shields.io/badge/IKEv2-IPsec%20VTI-1D4ED8?style=for-the-badge)
-![AAA](https://img.shields.io/badge/AAA-RADIUS-1E40AF?style=for-the-badge)
-![FreeRADIUS](https://img.shields.io/badge/FreeRADIUS-3.x-059669?style=for-the-badge)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-1E3A8A?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Completed-0F4C81?style=for-the-badge)
+![Cisco CML](https://img.shields.io/badge/Cisco-CML-34D399?style=for-the-badge&logo=cisco&logoColor=white&labelColor=0B1F4A)
+![IOSv](https://img.shields.io/badge/Cisco-IOSv-10B981?style=for-the-badge&logo=cisco&logoColor=white&labelColor=0B1F4A)
+![IKEv2](https://img.shields.io/badge/IKEv2-IPsec%20VTI-1D4ED8?style=for-the-badge&labelColor=0B1F4A)
+![AAA](https://img.shields.io/badge/AAA-RADIUS-1E40AF?style=for-the-badge&labelColor=0B1F4A)
+![FreeRADIUS](https://img.shields.io/badge/FreeRADIUS-3.x-059669?style=for-the-badge&labelColor=0B1F4A)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-1E3A8A?style=for-the-badge&logo=ubuntu&logoColor=white&labelColor=0B1F4A)
+![Status](https://img.shields.io/badge/Status-Completed-0F4C81?style=for-the-badge&labelColor=0B1F4A)
 
 </div>
 
